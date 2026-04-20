@@ -61,3 +61,8 @@ Hello from bzlmod!
 - [hello.cc](hello.cc) - consumes the generated macro
 - [.bazelrc](.bazelrc) - the `--action_env` directive being demonstrated
 - [tools/bazel](tools/bazel) - the wrapper script performing the interpolation
+
+## License
+
+[0BSD](LICENSE).
+
