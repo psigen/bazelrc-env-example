@@ -1,1 +1,3 @@
 common --enable_bzlmod
+
+build --action_env=GREETING_MESSAGE="Hello $MY_MESSAGE!"

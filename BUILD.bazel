@@ -1,6 +1,18 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary")
 
+# This genrule generates a header file with a greeting message defined as a macro.
+# The message is taken from the GREETING_MESSAGE environment variable, which is set in the .bazelrc file.
+genrule(
+    name = "greeting_header",
+    outs = ["greeting.h"],
+    cmd = "printf '#pragma once\\n#define GREETING_MESSAGE \"%s\"\\n' \"$$GREETING_MESSAGE\" > $@",
+)
+
+# This cc_binary target compiles the hello.cc source file, which includes the generated greeting.h header.
 cc_binary(
     name = "hello",
-    srcs = ["hello.cc"],
+    srcs = [
+        "hello.cc",
+        ":greeting_header",
+    ],
 )

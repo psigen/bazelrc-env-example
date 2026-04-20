@@ -9,6 +9,7 @@ BAZELRC_TMPFILE=$(mktemp /tmp/bazelrc.XXXXXXXXXX)
 trap 'rm -f "$BAZELRC_TMPFILE"' EXIT
 
 # Use envsubst to substitute environment variables in the bazelrc template and write to the tempfile.
+# You can also use other tools here such as gomplate, etc. depending on your needs.
 envsubst < "$SCRIPT_DIR/../.bazelrc" > "$BAZELRC_TMPFILE"
 
 # Invoke bazel with the generated bazelrc and pass through the remaining arguments.

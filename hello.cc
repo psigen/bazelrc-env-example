@@ -1,6 +1,8 @@
 #include <iostream>
 
+#include "greeting.h"
+
 int main() {
-    std::cout << "Hello, world!\n";
+    std::cout << GREETING_MESSAGE << "\n";
     return 0;
 }
