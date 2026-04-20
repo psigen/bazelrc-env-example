@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+# The infamous Stack Overflow oneliner to get the directory of the current script.
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Create a bazelrc tempfile and clean it up on script exit.
+BAZELRC_TMPFILE=$(mktemp /tmp/bazelrc.XXXXXXXXXX)
+trap 'rm -f "$BAZELRC_TMPFILE"' EXIT
+
+# Use envsubst to substitute environment variables in the bazelrc template and write to the tempfile.
+envsubst < "$SCRIPT_DIR/../.bazelrc" > "$BAZELRC_TMPFILE"
+
+# Invoke bazel with the generated bazelrc and pass through the remaining arguments.
+"$BAZEL_REAL" --bazelrc "$BAZELRC_TMPFILE" --noworkspace_rc "$@"
